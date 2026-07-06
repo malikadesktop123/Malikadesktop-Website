@@ -28,13 +28,15 @@ menuBtn.addEventListener("click", () => {
 // ================= HEADER SCROLL =================
 
 window.addEventListener("scroll", () => {
+
     const header = document.querySelector("header");
 
-    if (window.scrollY > 50) {
-        header.style.background = "#003b8b";
-    } else {
-        header.style.background = "#0d6efd";
+    if(window.scrollY > 50){
+        header.classList.add("scrolled");
+    }else{
+        header.classList.remove("scrolled");
     }
+
 });
 
 // ================= SCROLL TOP =================
@@ -240,3 +242,42 @@ window.addEventListener("load", function () {
     }
 
 });
+
+// ================= SMOOTH MENU SCROLL =================
+
+document.querySelectorAll('nav a').forEach(anchor => {
+
+    anchor.addEventListener('click', function(e){
+
+        e.preventDefault();
+
+        const target = document.querySelector(this.getAttribute('href'));
+
+        if(target){
+
+            target.scrollIntoView({
+                behavior:'smooth'
+            });
+
+        }
+
+    });
+
+});
+
+// ================= SHOP STATUS =================
+
+const shopStatus = document.getElementById("shopStatus");
+
+if(shopStatus){
+
+    const now = new Date();
+    const hour = now.getHours();
+
+    if(hour >= 7 && hour < 19){
+        shopStatus.innerHTML = "🟢 Open Now (7 AM - 7 PM)";
+    }else{
+        shopStatus.innerHTML = "🔴 Closed Now";
+    }
+
+}

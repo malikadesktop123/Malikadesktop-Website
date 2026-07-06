@@ -26,17 +26,42 @@ header{
     top:0;
     left:0;
     width:100%;
+    height:80px;
     background:#0d6efd;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:18px 8%;
+    padding:0 8%;
     z-index:1000;
     box-shadow:0 5px 15px rgba(0,0,0,.15);
+    transition: all 0.3s ease;
+}
+
+/* ===== LOGO ===== */
+
+.logo{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img{
+    height: 55px;
+    width: auto;
+    display: block;
 }
 
 .logo h2{
-    color:#fff;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.logo img{
+    height:65px;
+    width:auto;
 }
 
 nav ul{
@@ -48,8 +73,11 @@ nav ul{
 nav ul li a{
     color:#fff;
     text-decoration:none;
-    font-weight:500;
-    transition:.3s;
+    font-size:17px;
+    font-weight:600;
+    padding:8px 12px;
+    border-radius:6px;
+    transition:0.3s;
 }
 
 nav ul li a.active{
@@ -57,7 +85,8 @@ nav ul li a.active{
 }
 
 nav ul li a:hover{
-    color:#ffd43b;
+    background:#ffffff;
+    color:#0d6efd;
 }
 
 .call{
@@ -168,30 +197,38 @@ nav ul li{
 }
 
 .overlay h1{
-    font-size:60px;
+    font-size:65px;
+    font-weight:700;
+    line-height:1.2;
     margin-bottom:20px;
+    text-shadow:0 4px 10px rgba(0,0,0,0.5);
 }
 
 .overlay p{
     font-size:22px;
-    margin-bottom:30px;
+    line-height:1.8;
+    margin-bottom:35px;
+    max-width:700px;
 }
 
 .btn{
     background:#ff9800;
     color:#fff;
     text-decoration:none;
-    padding:15px 35px;
-    border-radius:40px;
-    font-weight:bold;
+    padding:16px 40px;
+    border-radius:50px;
+    font-size:17px;
+    font-weight:600;
+    box-shadow:0 8px 20px rgba(255,152,0,0.4);
     transition:0.3s;
 }
 
 .btn:hover{
     background:#ffb733;
-    transform:translateY(-5px);
-    transition:0.3s;
-}/* =========================
+    transform:translateY(-5px) scale(1.05);
+    box-shadow:0 10px 25px rgba(255,152,0,0.5);
+}
+/* =========================
    SECTION
 ========================= */
 
@@ -293,27 +330,32 @@ section{
 
 .box{
     background:#fff;
-    padding:35px;
+    padding:40px 30px;
     text-align:center;
     border-radius:20px;
-    box-shadow:0 10px 30px rgba(0,0,0,.1);
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
     transition:0.4s;
+    border:1px solid #eeeeee;
+    cursor:pointer;
 }
 
 .box:hover{
-    transform:translateY(-10px);
-    box-shadow:0 20px 40px rgba(0,0,0,.15);
+    transform:translateY(-12px);
+    box-shadow:0 20px 40px rgba(0,0,0,.18);
+    border-color:#0d6efd;
 }
 
 .box i{
-    font-size:55px;
+    font-size:60px;
     color:#0d6efd;
     margin-bottom:20px;
+    transition:0.3s;
 }
 
 .box h3{
-    margin-bottom:15px;
     font-size:24px;
+    margin-bottom:15px;
+    color:#222;
 }
 
 .box p{
@@ -688,6 +730,11 @@ body.dark .box i{
     color:#4da3ff;
 }
 
+.box:hover i{
+    transform:scale(1.15);
+    color:#ff9800;
+}
+
 .footer-container{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
@@ -731,4 +778,16 @@ body.dark .box i{
 #loader p{
     font-size:18px;
     color:#555;
+}
+
+.logo img{
+    height:55px;
+}
+
+/* Scroll Header */
+
+header.scrolled{
+    background:#003b8b;
+    height:70px;
+    box-shadow:0 8px 25px rgba(0,0,0,.25);
 }
