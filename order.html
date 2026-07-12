@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Order | Malika Desktop</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+body{
+    background:#f4f7fc;
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    max-width:900px;
+    margin:40px auto;
+    background:#fff;
+    padding:35px;
+    border-radius:18px;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+h2{
+    text-align:center;
+    color:#0d6efd;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:12px;
+    margin:12px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    background:#0d6efd;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    font-size:17px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ff9800;
+}
+
+.summary-card{
+    margin-top:25px;
+    background:#f8fbff;
+    border-left:5px solid #0d6efd;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.summary-card h3{
+    margin-top:0;
+    color:#0d6efd;
+}
+
+.summary-item{
+    display:flex;
+    justify-content:space-between;
+    margin:12px 0;
+}
+
+.total{
+    border-top:1px solid #ddd;
+    padding-top:12px;
+    font-weight:bold;
+    font-size:18px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="welcome-card">
+
+    <div>
+        <h2>👋 Welcome</h2>
+        <p>Place your printing order quickly and easily.</p>
+    </div>
+
+    <div class="welcome-icon">
+        🖨️
+    </div>
+
+</div>
+
+<div class="order-header">
+    <h2>📝 New Printing Order</h2>
+    <p>Fill in the details below to place your printing order.</p>
+</div>
+
+<div class="order-layout">
+
+<div class="order-form">
+
+<form id="orderForm">
+
+<label>👤 Customer Name</label>
+<input type="text" id="customerName" placeholder="Your Name" readonly>
+
+<label>📞 Phone Number</label>
+<input type="tel" id="phone" placeholder="Phone Number" required>
+
+<label>🖨️ Select Service</label>
+<select id="service" required>
+
+<option value="">🖨️ Select Service</option>
+
+<option value="Photocopy">📄 Photocopy</option>
+
+<option value="Color Printing">🖨️ Color Printing</option>
+
+<option value="Passport Photo">📷 Passport Photo</option>
+
+<option value="Flex Printing">🎨 Flex Printing</option>
+
+<option value="ID Card">🪪 ID Card</option>
+
+<option value="Lamination">📑 Lamination</option>
+
+</select>
+
+<label>🔢 Quantity</label>
+<input
+    type="number"
+    id="quantity"
+    placeholder="📦 Enter Quantity"
+    min="1"
+    required>
+>
+
+<label>💰 Total Amount</label>
+<input
+    type="text"
+    id="amount"
+    placeholder="💰 Total Amount"
+    readonly>
+>
+
+<label>📝 Order Details</label>
+<textarea id="details" placeholder="Order Details"></textarea>
+
+<label>📂 Upload Design File</label>
+<input type="file" id="orderFile">
+
+<button type="submit">
+🚀 Place Order
+</button>
+
+</form>
+
+</div>
+
+<div class="summary-card">
+
+    <h3>📋 Order Summary</h3>
+
+    <div class="summary-item">
+        <span>Service</span>
+        <strong id="summaryService">-</strong>
+    </div>
+
+    <div class="summary-item">
+        <span>Quantity</span>
+        <strong id="summaryQty">0</strong>
+    </div>
+
+    <div class="summary-item total">
+        <span>Total</span>
+        <strong id="summaryAmount">Rs. 0</strong>
+    </div>
+
+</div>
+
+<div class="action-buttons">
+
+    <a href="dashboard.html" class="back-btn">
+        🏠 Back to Dashboard
+    </a>
+
+    <a href="my-orders.html" class="orders-btn">
+        📦 My Orders
+    </a>
+
+</div>
+
+</div>
+
+<script>
+const service = document.getElementById("service");
+const quantity = document.getElementById("quantity");
+const amount = document.getElementById("amount");
+
+const prices = {
+    "Photocopy": 2,
+    "Color Printing": 25,
+    "Passport Photo": 200,
+    "Flex Printing": 150,
+    "ID Card": 300,
+    "Lamination": 100
+};
+
+function calculateAmount() {
+
+    const price = prices[service.value] || 0;
+    const qty = parseInt(quantity.value) || 0;
+    const total = price * qty;
+
+    amount.value = "Rs. " + total;
+
+    document.getElementById("summaryService").innerText =
+        service.value || "-";
+
+    document.getElementById("summaryQty").innerText = qty;
+
+    document.getElementById("summaryAmount").innerText =
+        "Rs. " + total;
+}
+
+
+service.addEventListener("change", calculateAmount);
+quantity.addEventListener("input", calculateAmount);
+
+</script>
+
+<script type="module" src="firebase.js"></script>
+
+</body>
+</html>

@@ -249,16 +249,24 @@ document.querySelectorAll('nav a').forEach(anchor => {
 
     anchor.addEventListener('click', function(e){
 
+        const href = this.getAttribute('href');
+
+        // यदि Logout, Login वा बाहिरी Link हो भने Smooth Scroll नगर्ने
+        if (href === "#" || !href.startsWith("#")) {
+            return;
+        }
+
+        // Page Jump हुन नदिने
         e.preventDefault();
 
-        const target = document.querySelector(this.getAttribute('href'));
+        // सम्बन्धित Section खोज्ने
+        const target = document.querySelector(href);
 
-        if(target){
-
+        // Section भेटियो भने त्यहाँ Scroll गर्ने
+        if (target) {
             target.scrollIntoView({
-                behavior:'smooth'
+                behavior: 'smooth'
             });
-
         }
 
     });
@@ -280,4 +288,19 @@ if(shopStatus){
         shopStatus.innerHTML = "🔴 Closed Now";
     }
 
+}
+
+// Logo Click -> Smooth Scroll to Top
+
+const logo = document.querySelector(".logo");
+
+if (logo) {
+    logo.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
 }

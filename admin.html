@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel | Malika Desktop</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+        <div class="admin-logo">
+        <img src="Images/logo.png" alt="Malika Desktop Logo">
+        <h2>Malika Desktop</h2>
+        <p>Admin Panel</p>
+     </div>
+
+    
+    <ul>
+
+        <li>
+            <a href="#" class="active">
+                <i class="fas fa-home"></i>
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fas fa-box"></i>
+                Orders
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fas fa-users"></i>
+                Customers
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fas fa-chart-bar"></i>
+                Reports
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fas fa-cog"></i>
+                Settings
+            </a>
+        </li>
+
+        <li>
+            <a href="#" id="adminLogout">
+                <i class="fas fa-right-from-bracket"></i>
+                Logout
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+<div class="main-content">
+
+<div class="admin-topbar">
+
+    <div class="topbar-left">
+        <h2>Dashboard</h2>
+        <p>Welcome Back, Admin 👋</p>
+    </div>
+
+    <div class="topbar-right">
+
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search...">
+        </div>
+
+        <div class="top-icon">
+            <i class="fas fa-bell"></i>
+        </div>
+
+        <div class="admin-profile">
+            <img src="Images/logo.png" alt="Admin">
+            <span>Admin</span>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="container">
+
+
+<div class="welcome-card">
+
+    <div class="welcome-info">
+
+        <span class="welcome-tag">ADMIN PANEL</span>
+
+        <h1>Malika Desktop</h1>
+
+        <p>
+            Manage orders, customers and printing services from one smart dashboard.
+        </p>
+
+        <div class="welcome-actions">
+
+</div>
+
+    </div>
+
+    <div class="welcome-status">
+
+        <div class="status-box">
+            <small>Today's Date</small>
+            <h3 id="todayDate"></h3>
+        </div>
+
+        <div class="status-box">
+            <small>Status</small>
+            <h3 class="online-text">
+                ● Online
+            </h3>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="quick-actions">
+
+    <button class="action-btn blue" onclick="window.location.href='new-order.html'">
+        <i class="fas fa-plus"></i>
+        New Order
+    </button>
+
+    <button class="action-btn green" id="printBillBtn">
+    <i class="fas fa-print"></i>
+    Print Bill
+</button>
+
+<button class="action-btn orange" id="exportPdfBtn">
+    <i class="fas fa-file-pdf"></i>
+    Export PDF
+</button>
+
+<button class="action-btn purple" id="reportBtn">
+    <i class="fas fa-chart-line"></i>
+    Reports
+</button>
+
+</div>
+    
+<div class="stats">
+
+    <div class="stat-box blue">
+
+    <div class="stat-top">
+        <div class="stat-icon">
+            <i class="fas fa-box-open"></i>
+        </div>
+
+        <span class="stat-growth" id="totalStatus">
+        Total
+    </span>
+    </div>
+
+    <h2 id="adminTotalOrders">0</h2>
+
+    <h4>Total Orders</h4>
+
+</div>
+
+    <div class="stat-box cyan">
+
+    <div class="stat-top">
+
+        <div class="stat-icon">
+            <i class="fas fa-print"></i>
+        </div>
+
+    </div>
+
+    <h2 id="adminPrintingOrders">0</h2>
+
+    <h4>Printing Orders</h4>
+
+</div>
+
+<div class="stat-box green">
+
+    <div class="stat-top">
+        <div class="stat-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+
+        <span class="stat-growth" id="readyStatus">
+        Ready
+        </span>
+    </div>
+
+    <h2 id="adminReadyOrders">0</h2>
+
+    <h4>Ready Orders</h4>
+
+</div>
+
+<div class="stat-box purple">
+
+    <div class="stat-top">
+        <div class="stat-icon">
+            <i class="fas fa-truck"></i>
+        </div>
+
+        <span class="stat-growth" id="deliveredStatus">
+        Delivered
+        </span>
+    </div>
+
+    <h2 id="adminDeliveredOrders">0</h2>
+
+    <h4>Delivered Orders</h4>
+
+</div>
+    
+    <div class="stat-box orange">
+
+        <div class="stat-top">
+            <div class="stat-icon">
+                <i class="fas fa-clock"></i>
+            </div>
+
+            <span class="stat-growth" id="pendingStatus">
+            Pending
+            </span>
+        </div>
+
+        <h2 id="adminPendingOrders">0</h2>
+
+        <h4>Pending Orders</h4>
+
+        
+
+    </div>
+
+    <div class="stat-box green">
+
+        <div class="stat-top">
+            <div class="stat-icon">
+                <i class="fas fa-money-bill-wave"></i>
+            </div>
+
+            <span class="stat-growth">
+            Today
+            </span>
+        </div>
+
+        <h2 id="todaySales">Rs. 0</h2>
+
+        <h4>Today's Sales</h4>
+
+        
+
+    </div>
+
+    <div class="stat-box purple">
+
+        <div class="stat-top">
+            <div class="stat-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+
+            <span class="stat-growth">
+            Revenue
+            </span>
+        </div>
+
+        <h2 id="totalRevenue">Rs. 0</h2>
+
+        <h4>Total Revenue</h4>
+
+        
+
+    </div>
+
+</div>
+
+<div class="search-section">
+
+    <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input
+            type="text"
+            id="searchOrder"
+            placeholder="Search customer, phone or service...">
+    </div>
+
+<div class="section-header">
+    <h2>Recent Orders</h2>
+    <a href="#">View All</a>
+</div>
+
+   
+    <div class="filter-box">
+        <select id="statusFilter">
+            <option value="All">All Orders</option>
+            <option value="Pending">Pending</option>
+            <option value="Printing">Printing</option>
+            <option value="Ready">Ready</option>
+            <option value="Delivered">Delivered</option>
+        </select>
+    </div>
+
+</div>
+
+
+<div class="top-bar">
+
+    <a href="index.html" class="home-btn">
+        🏠 Home
+    </a>
+
+</div>
+<!--
+<h2>Admin Dashboard</h2>
+-->
+<!--
+<div class="stats-grid">
+
+    <div class="stat-box">
+        <h3>📦 Total Orders</h3>
+        <h2 id="adminTotalOrders">0</h2>
+    </div>
+
+    <div class="stat-box">
+        <h3>🟡 Pending</h3>
+        <h2 id="adminPendingOrders">0</h2>
+    </div>
+
+    <div class="stat-box">
+        <h3>🔵 Printing</h3>
+        <h2 id="adminPrintingOrders">0</h2>
+    </div>
+
+    <div class="stat-box">
+        <h3>✅ Delivered</h3>
+        <h2 id="adminDeliveredOrders">0</h2>
+    </div>
+
+</div>
+-->
+<!--
+<div class="search-box">
+
+    <input
+        type="text"
+        id="searchOrder"
+        placeholder="🔍 Search Customer, Phone or Service"
+    >
+
+</div>
+
+-->
+
+<div class="orders-card">
+
+    <div class="orders-header">
+
+    <div>
+        <span class="section-tag">ORDERS</span>
+        <h2>Recent Orders</h2>
+        <p>Manage all customer orders from one place.</p>
+    </div>
+
+    <div class="orders-actions">
+
+        <button class="export-btn">
+            <i class="fas fa-file-export"></i>
+            Export
+        </button>
+
+        <button class="add-order-btn">
+            <i class="fas fa-eye"></i>
+            View Orders
+        </button>
+
+    </div>
+
+</div>
+
+    <table class="orders-table">
+
+        <thead>
+
+<tr>
+
+<th>#</th>
+
+<th>Date</th>
+
+<th>Customer</th>
+
+<th>Service</th>
+
+<th>Phone</th>
+
+<th>Amount</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+        <tbody id="adminTable">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</div>
+
+<!-- Order Details Modal -->
+
+<div id="orderModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>📋 Order Details</h2>
+
+            <span class="closeModal">&times;</span>
+
+        </div>
+
+        <div class="order-card">
+
+            <div class="info-row">
+                <span>👤 Customer</span>
+                <strong id="modalName">-</strong>
+            </div>
+
+            <div class="info-row">
+                <span>📧 Email</span>
+                <strong id="modalEmail">-</strong>
+            </div>
+
+            <div class="info-row">
+                <span>📞 Phone</span>
+                <strong id="modalPhone">-</strong>
+            </div>
+
+            <div class="info-row">
+                <span>🖨 Service</span>
+                <strong id="modalService">-</strong>
+            </div>
+
+            <div class="info-row">
+                <span>📄 Quantity</span>
+                <strong id="modalQuantity">-</strong>
+            </div>
+
+            <div class="info-row">
+                <span>📏 Paper Size</span>
+                <strong id="modalPaper">-</strong>
+            </div>
+
+            <div class="info-row">
+                <span>🎨 Print Type</span>
+                <strong id="modalPrint">-</strong>
+            </div>
+
+            <div class="info-row">
+                <span>📑 Print Side</span>
+                <strong id="modalSide">-</strong>
+            </div>
+
+            <div class="info-row">
+                <span>⚡ Urgent</span>
+                <strong id="modalUrgent">-</strong>
+            </div>
+
+            <div class="info-row">
+                <span>📅 Order Date</span>
+                <strong id="modalDate">-</strong>
+            </div>
+
+        </div>
+
+        <div class="details-box">
+
+            <h3>📝 Additional Details</h3>
+
+            <p id="modalDetails">No details available.</p>
+
+        </div>
+
+        <div class="file-box">
+
+    <h3>📂 Customer File</h3>
+
+    <div class="file-download">
+
+        <span id="modalFileName">
+            No File Uploaded
+        </span>
+
+        <button class="downloadBtn">
+            ⬇ Download
+        </button>
+
+    </div>
+
+    <hr>
+
+    <h3 style="margin-top:20px;">📤 Upload Completed File</h3>
+
+    <div class="admin-upload">
+
+        <input type="file" id="adminUploadFile">
+
+        <button class="uploadBtn">
+
+            ⬆ Upload
+
+        </button>
+
+    </div>
+
+</div>
+
+        <div class="status-box">
+
+    <h3>🚦 Order Status</h3>
+
+    <select id="popupStatus">
+
+        <option value="Pending">🟡 Pending</option>
+
+        <option value="Printing">🔵 Printing</option>
+
+        <option value="Ready">🟢 Ready</option>
+
+        <option value="Delivered">✅ Delivered</option>
+
+    </select>
+
+</div>
+
+        <div class="modal-buttons">
+
+            <button class="saveBtn">💾 Save</button>
+
+            <button class="closeBtn">❌ Close</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script type="module" src="firebase.js"></script>
+<script type="module" src="admin.js"></script>
+
+<script>
+
+const today = new Date();
+
+document.getElementById("todayDate").innerHTML =
+today.toLocaleDateString();
+
+</script>
+
+</div>
+
+
+</div>
+
+<!-- Order Details Modal -->
+
+<div id="orderModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="closeModal">&times;</span>
+
+        <h2>Order Details</h2>
+
+        <div id="modalBody">
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

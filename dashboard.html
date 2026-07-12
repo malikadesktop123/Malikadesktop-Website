@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | Malika Desktop</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="welcome-card">
+    <div>
+        <div class="profile-avatar">
+    👤
+</div>
+        <h1 id="greeting">Welcome 👋</h1>
+        <h2 id="userName">Loading...</h2>
+        <p>Manage your printing services from one place.</p>
+        <p id="todayDate"></p>
+    </div>
+
+    <a href="index.html" class="back-home">🏠 Back to Website</a>
+</div>
+
+    <div class="topbar">
+        <div>
+            <h2>Welcome</h2>
+            <h3 id="topUserName">Loading...</h3>
+        </div>
+
+        <div class="dashboard-menu">
+
+    <a href="order.html" class="dashboard-card">
+        <h2>📝</h2>
+        <h3>New Order</h3>
+        <p>Place a new order</p>
+    </a>
+
+    <a href="myorders.html" class="dashboard-card">
+        <h2>📦</h2>
+        <h3>My Orders</h3>
+        <p>View your orders</p>
+    </a>
+
+</div>
+
+<div class="stats">
+
+    <div class="stat-box">
+    <h3>📦 Total Orders</h3>
+    <h2 id="totalOrders">0</h2>
+</div>
+
+    <div class="stat-box">
+    <h3>⏳ Pending</h3>
+    <h2 id="pendingOrders">0</h2>
+</div>
+
+    <div class="stat-box">
+    <h3>✅ Completed</h3>
+    <h2 id="completedOrders">0</h2>
+</div>
+
+</div>
+
+<h2 class="section-title">Quick Actions</h2>
+
+   <div class="cards">
+
+    <a href="order.html" class="card-link">
+        <div class="card">
+            <div class="icon">📝</div>
+            <h3>New Order</h3>
+            <p>Place a new printing order</p>
+        </div>
+    </a>
+
+    <a href="myorders.html" class="card-link">
+        <div class="card">
+            <div class="icon">📦</div>
+            <h3>My Orders</h3>
+            <p>Check your order status</p>
+        </div>
+    </a>
+
+    <a href="#" class="card-link">
+        <div class="card">
+            <div class="icon">👤</div>
+            <h3>My Profile</h3>
+            <p>Manage your account</p>
+        </div>
+    </a>
+
+    <a href="#" id="dashboardLogout" class="card-link">
+        <div class="card">
+            <div class="icon">🚪</div>
+            <h3>Logout</h3>
+            <p>Sign out securely</p>
+        </div>
+    </a>
+
+</div>
+
+<h2 class="section-title">📊 Order Statistics</h2>
+
+<canvas id="ordersChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<h2 class="section-title">Recent Orders</h2>
+
+<table class="order-table">
+
+<thead>
+    <tr>
+        <th>#</th>
+        <th>Date</th>
+        <th>Customer</th>
+        <th>Service</th>
+        <th>Phone</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+</thead>
+
+    <tbody id="recentOrders">
+
+    </tbody>
+
+</table>
+
+<script type="module" src="firebase.js"></script>
+
+<script type="module">
+import { auth } from "./firebase.js";
+import { signOut } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+const dashboardLogout = document.getElementById("dashboardLogout");
+
+dashboardLogout.addEventListener("click", async (e) => {
+    e.preventDefault();
+
+    await signOut(auth);
+
+    window.location.href = "index.html";
+});
+</script>
+
+<!-- Edit Order Modal -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <h2>Edit Order</h2>
+
+        <input type="hidden" id="editOrderId">
+
+        <div class="form-group">
+            <label>Status</label>
+            <select id="editStatus">
+                <option value="Pending">Pending</option>
+                <option value="Ready">Ready</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+            </select>
+        </div>
+
+        <div class="modal-buttons">
+            <button id="saveStatusBtn">💾 Save</button>
+            <button id="closeEditModal">❌ Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- View Order Modal -->
+<div id="viewModal" class="modal">
+    <div class="modal-content">
+
+        <h2>Order Details</h2>
+
+        <div class="view-info">
+            <p><strong>👤 Customer:</strong> <span id="viewCustomer"></span></p>
+            <p><strong>📞 Phone:</strong> <span id="viewPhone"></span></p>
+            <p><strong>🛠 Service:</strong> <span id="viewService"></span></p>
+            <p><strong>📅 Date:</strong> <span id="viewDate"></span></p>
+            <p><strong>📌 Status:</strong> <span id="viewStatus"></span></p>
+        </div>
+
+        <div class="modal-buttons">
+            <button id="closeViewModal">Close</button>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

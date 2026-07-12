@@ -31,10 +31,16 @@
 
 <header>
 
-    <div class="logo">
+<a href="#" class="logo">
     <img src="Images/logo.png" alt="Malika Desktop Logo">
-    <h2>Malika Desktop</h2>
-</div>
+
+    <div class="logo-text">
+        <h2>Malika Desktop</h2>
+        <span>Printing • Photocopy • Online Services</span>
+    </div>
+
+</a>
+
 <div class="menu-toggle">
     <i class="fas fa-bars"></i>
 </div>
@@ -42,15 +48,46 @@
 
         <ul>
 
-            <li><a href="#">Home</a></li>
+<li id="homeLink"><a href="#">Home</a></li>
+<li id="servicesLink"><a href="#services">Services</a></li>
+<li id="pricingLink"><a href="#price-list">Pricing</a></li>
+<li id="galleryLink"><a href="#gallery">Gallery</a></li>
+<li id="aboutLink"><a href="#about">About</a></li>
+<li id="contactLink"><a href="#contact">Contact</a></li>
 
-            <li><a href="#about">About</a></li>
+<li id="loginLink">
+    <a href="login.html">Login</a>
+</li>
 
-            <li><a href="#services">Services</a></li>
+<li id="adminLink">
+    <a href="admin-login.html">
+        <i class="fas fa-user-shield"></i> Admin
+    </a>
+</li>
 
-            <li><a href="#gallery">Gallery</a></li>
+</li>
 
-            <li><a href="#contact">Contact</a></li>
+<li id="dashboardLink" style="display:none;">
+    <a href="dashboard.html">Dashboard</a>
+</li>
+
+<li id="newOrderLink" style="display:none;">
+    <a href="order.html">New Order</a>
+</li>
+
+<li id="myOrdersLink" style="display:none;">
+    <a href="myorders.html">My Orders</a>
+</li>
+
+<li id="userInfo" style="display:none;">
+    <a href="#">
+        👤 <span id="userName"></span>
+    </a>
+</li>
+
+<li id="logoutLink" style="display:none;">
+    <a href="#" id="logoutBtn">Logout</a>
+</li>
 
         </ul>
 
@@ -95,16 +132,71 @@
 
 <div class="overlay">
 
-<h1>Malika Desktop & Photocopy Center</h1>
+<div class="hero-rating">
+    ⭐⭐⭐⭐⭐ 5.0 Google Rating | Trusted by 5000+ Customers
+</div>
+
+<h1>Professional Printing & Online Services</h1>
 
 <p>
-Professional Printing • Photocopy • Flex Printing • ID Card • Lamination
+Color Printing • Photocopy • Passport Photo • Flex Printing • PVC ID Card • Online Form Filling
 </p>
 
-<a href="#services" class="btn">
-Explore Services
-</a>
+<div class="hero-buttons">
 
+    <a href="#services" class="btn">
+        Explore Services
+    </a>
+
+    <a href="#contact" class="btn">
+        🛒 Order Now
+    </a>
+
+    <a href="#contact" class="btn">
+        📂 Upload File
+    </a>
+
+    <a href="#price-list" class="btn">
+        💰 Price List
+    </a>
+
+    <a href="https://maps.google.com/?q=Malika+Desktop+%26+Photocopy+Center+Surkhet"
+       class="btn btn2"
+       target="_blank">
+        📍 Get Direction
+    </a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="quick-order">
+
+    <h3>Quick Order</h3>
+
+    <input type="text" placeholder="Your Name">
+
+    <input type="tel" placeholder="Phone Number">
+
+    <select>
+        <option>Select Service</option>
+        <option>Photocopy</option>
+        <option>Color Printing</option>
+        <option>Passport Photo</option>
+        <option>Flex Printing</option>
+        <option>ID Card</option>
+    </select>
+
+    <button>Send Order</button>
+
+</div>
+
+<div class="scroll-down">
+    <a href="#about">
+        <i class="fas fa-angle-down"></i>
+    </a>
 </div>
 
 </section>
@@ -211,39 +303,194 @@ Contact Us
 <div class="service-box">
 
 <div class="box">
+
 <i class="fas fa-print"></i>
+
 <h3>Color Printing</h3>
+
 <p>High Quality Color & Black Printing</p>
+
+<h4>Starting From Rs.25</h4>
+<a href="#contact" class="service-btn">Order Now</a>
+
+</a>
+
 </div>
 
 <div class="box">
 <i class="fas fa-copy"></i>
 <h3>Photocopy</h3>
 <p>Fast & Clear Xerox Service</p>
+<h4>Starting From Rs.2</h4>
+
+<a href="#contact" class="service-btn">Order Now</a>
 </div>
 
 <div class="box">
 <i class="fas fa-camera"></i>
 <h3>Passport Photo</h3>
 <p>Instant Passport & Visa Photos</p>
+<h4>Starting From Rs.150</h4>
+
+<a href="#contact" class="service-btn">Order Now</a>
 </div>
 
 <div class="box">
 <i class="fas fa-id-card"></i>
 <h3>ID Card</h3>
 <p>School, Office & PVC ID Card</p>
+<h4>Starting From Rs.150</h4>
+
+<a href="#contact" class="service-btn">Order Now</a>
 </div>
 
 <div class="box">
 <i class="fas fa-layer-group"></i>
 <h3>Lamination</h3>
 <p>Hot & Cold Lamination</p>
+<h4>Starting From Rs.100</h4>
+
+<a href="#contact" class="service-btn">Order Now</a>
 </div>
 
 <div class="box">
 <i class="fas fa-globe"></i>
 <h3>Online Form</h3>
 <p>Government & Online Services</p>
+<h4>Contact For Price</h4>
+
+<a href="#contact" class="service-btn">Order Now</a>
+</div>
+
+</div>
+
+</section>
+
+<section class="why-choose-us">
+
+<div class="title">
+<h2>Why Choose Malika Desktop?</h2>
+<p>We provide quality printing and online services with trusted customer support.</p>
+</div>
+
+<div class="service-box">
+
+<div class="box">
+<i class="fas fa-bolt"></i>
+<h3>Fast Service</h3>
+<p>Most printing jobs are completed within minutes.</p>
+</div>
+
+<div class="box">
+<i class="fas fa-award"></i>
+<h3>Best Quality</h3>
+<p>We use modern printing machines for clear results.</p>
+</div>
+
+<div class="box">
+<i class="fas fa-tags"></i>
+<h3>Affordable Price</h3>
+<p>High-quality service at reasonable prices.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="price-list">
+
+    <div class="title">
+        <h2>Our Price List</h2>
+        <p>Affordable & Transparent Pricing</p>
+    </div>
+
+    <table class="price-table">
+        <tr>
+            <th>Service</th>
+            <th>Price</th>
+        </tr>
+
+        <tr>
+            <td>Black & White Photocopy</td>
+            <td>Rs. 2 / Page</td>
+        </tr>
+
+        <tr>
+            <td>Color Print</td>
+            <td>Rs. 25 / Page</td>
+        </tr>
+
+        <tr>
+            <td>Lamination</td>
+            <td>Rs. 100</td>
+        </tr>
+
+        <tr>
+            <td>ID Card Print</td>
+            <td>Rs. 150</td>
+        </tr>
+
+        <tr>
+            <td>Flex Printing</td>
+            <td>Contact Us</td>
+        </tr>
+    </table>
+</section>
+
+<section id="faq">
+    <div class="title">
+        <h2>Frequently Asked Questions</h2>
+    </div>
+
+    <div class="faq-item">
+        <h3>Do you provide color printing?</h3>
+        <p>Yes, we provide high-quality color printing services.</p>
+    </div>
+
+    <div class="faq-item">
+        <h3>Do you make ID Cards?</h3>
+        <p>Yes, we provide PVC and paper ID card printing.</p>
+    </div>
+
+    <div class="faq-item">
+        <h3>Can I send files through WhatsApp?</h3>
+        <p>Yes. You can send your files on WhatsApp and collect them after printing.</p>
+    </div>
+</section>
+
+<section id="products" data-aos="fade-up">
+
+<div class="title">
+    <h2>Our Products</h2>
+    <p>Best Printing Products Available</p>
+</div>
+
+<div class="service-box">
+
+<div class="box">
+
+<img src="Images/cup-print.jpg" alt="Mug Printing">
+
+<h3>Mug Printing</h3>
+
+<p>Custom Photo Mug Printing</p>
+
+<h4>Starting From Rs.500</h4>
+
+<a href="#contact" class="service-btn">Order Now</a>
+
+</div>
+
+<div class="box">
+    <i class="fas fa-id-card"></i>
+    <h3>PVC ID Card</h3>
+    <p>School & Office ID Cards</p>
+</div>
+
+<div class="box">
+    <i class="fas fa-stamp"></i>
+    <h3>Rubber Stamp</h3>
+    <p>All Types of Stamp Making</p>
 </div>
 
 </div>
@@ -464,6 +711,8 @@ referrerpolicy="strict-origin-when-cross-origin">
 
 <script src="script.js"></script>
 
+<script type="module" src="firebase.js"></script>
+
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 
 <script>
@@ -484,6 +733,12 @@ AOS.init();
     <span class="close">&times;</span>
     <img class="lightbox-img">
 </div>
+
+<a href="https://wa.me/9779848038041"
+   class="whatsapp-float"
+   target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
 
 </body>
 
